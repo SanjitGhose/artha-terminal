@@ -112,7 +112,7 @@ export default function Terminal({ data }: { data: Macro }) {
         {mod === "GLOSS" && <Gloss />}
       </main>
       <footer className="px-3 py-1 border-t border-[#2b2b2b] text-[10px] text-[#666]">
-        Policy rates: {india.policySource}. Rows tagged MANUAL are placeholders in src/data/india.json. Not investment advice.
+       Policy rates as of {india.asOf}: {india.policySource}. Rows tagged MANUAL are placeholders in src/data/india.json. Not investment advice.
       </footer>
     </div>
   );
