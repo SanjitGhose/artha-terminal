@@ -1,0 +1,17 @@
+{
+  "_readme": "India series FRED does not carry. UPDATE BY HAND from RBI / MOSPI / FBIL. verified=false means illustrative placeholder.",
+  "asOf": "2026-12-04",
+  "repo": 6.00, "sdf": 5.75, "msf": 6.25, "stance": "Calibrated tightening",
+  "policySource": "RBI MPC resolution, 4 Dec 2026 (verified)",
+  "cpi": { "value": 5.0, "verified": false },
+  "cpiTarget": 4.0, "cpiBand": [2, 6],
+  "outputGap": { "value": 0.4, "verified": false },
+  "wacr": { "value": 6.0, "verified": false },
+  "curve": [
+    { "tenor": "3M", "now": 5.95, "ago": 5.30 }, { "tenor": "1Y", "now": 6.15, "ago": 5.50 },
+    { "tenor": "2Y", "now": 6.30, "ago": 5.65 }, { "tenor": "5Y", "now": 6.55, "ago": 5.95 },
+    { "tenor": "10Y", "now": 6.85, "ago": 6.35 }, { "tenor": "15Y", "now": 7.00, "ago": 6.55 },
+    { "tenor": "30Y", "now": 7.10, "ago": 6.70 }
+  ],
+  "curveVerified": false
+}
