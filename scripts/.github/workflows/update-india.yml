@@ -1,0 +1,35 @@
+name: Update India data
+on:
+  schedule:
+    - cron: "30 4 * * 1-5"   # 10:00 IST, weekdays
+  workflow_dispatch:
+    inputs:
+      cpi:
+        description: "Latest CPI inflation y/y in % (leave empty to skip)"
+        required: false
+      cpi_month:
+        description: "CPI month, like 2026-11"
+        required: false
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/update-india.mjs
+        env:
+          CPI: ${{ inputs.cpi }}
+          CPI_MONTH: ${{ inputs.cpi_month }}
+      - name: Save changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "artha-bot"
+            git config user.email "artha-bot@users.noreply.github.com"
+            git add src/data/india.json
+            git commit -m "Auto-update India data"
+            git push
+          fi
